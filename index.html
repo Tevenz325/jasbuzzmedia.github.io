@@ -1,161 +1,125 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hacked By Red Ranger</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            background: linear-gradient(135deg, #000000 0%, #8B0000 50%, #000000 100%);
-            color: #ff0000;
-            font-family: 'Courier New', monospace;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            text-align: center;
-            overflow: hidden;
-            position: relative;
-        }
-        .glitch {
-            font-size: 4rem;
-            font-weight: bold;
-            text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000, 0 0 60px #ff0000;
-            animation: glitch 1s infinite;
-            z-index: 10;
-            position: relative;
-        }
-        @keyframes glitch {
-            0% { transform: translate(0); }
-            20% { transform: translate(-2px, 2px); }
-            40% { transform: translate(-2px, -2px); }
-            60% { transform: translate(2px, 2px); }
-            80% { transform: translate(2px, -2px); }
-            100% { transform: translate(0); }
-        }
-        .subtitle {
-            font-size: 1.5rem;
-            margin-top: 20px;
-            color: #ff4444;
-            text-shadow: 0 0 10px #ff0000;
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.6; }
-        }
-        .blood-drip {
-            position: absolute;
-            top: 0;
-            width: 100%;
-            height: 100px;
-            background: linear-gradient(to bottom, #8B0000 0%, transparent 100%);
-            animation: drip 3s infinite;
-        }
-        @keyframes drip {
-            0% { transform: translateY(-100px); opacity: 0; }
-            50% { opacity: 1; }
-            100% { transform: translateY(100vh); opacity: 0; }
-        }
-        .matrix {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.1;
-            font-size: 12px;
-            color: #ff0000;
-            overflow: hidden;
-            z-index: 1;
-        }
-        .skull {
-            font-size: 6rem;
-            margin-bottom: 20px;
-            animation: float 3s ease-in-out infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-        .footer {
-            position: absolute;
-            bottom: 20px;
-            font-size: 0.9rem;
-            color: #660000;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hacked by Red Rangers, my blood is red</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body {
+    width:100%; height:100%;
+    background:#000;
+    overflow:hidden;
+    cursor:crosshair;
+  }
+  /* KEDIP MENYAKITKAN MATA - sangat cepat */
+  @keyframes flashRed {
+    0%   { background:#000; }
+    25%  { background:#ff0000; }
+    50%  { background:#000; }
+    75%  { background:#8b0000; }
+    100% { background:#000; }
+  }
+  @keyframes flashText {
+    0%   { color:#ff0000; text-shadow:0 0 30px #ff0000, 0 0 60px #ff0000; }
+    50%  { color:#ffffff; text-shadow:0 0 30px #ff0000, 0 0 80px #ff0000; }
+    100% { color:#ff0000; text-shadow:0 0 30px #ff0000, 0 0 60px #ff0000; }
+  }
+  @keyframes strobe {
+    0%, 49% { opacity:1; }
+    50%, 100% { opacity:0; }
+  }
+  @keyframes shake {
+    0%   { transform:translate(0,0) rotate(0deg); }
+    10%  { transform:translate(-8px,-8px) rotate(-2deg); }
+    20%  { transform:translate(8px,8px) rotate(2deg); }
+    30%  { transform:translate(-8px,8px) rotate(-1deg); }
+    40%  { transform:translate(8px,-8px) rotate(1deg); }
+    50%  { transform:translate(-5px,5px) rotate(-2deg); }
+    60%  { transform:translate(5px,-5px) rotate(2deg); }
+    70%  { transform:translate(-8px,0) rotate(0deg); }
+    80%  { transform:translate(8px,0) rotate(-1deg); }
+    90%  { transform:translate(0,8px) rotate(1deg); }
+    100% { transform:translate(0,0) rotate(0deg); }
+  }
+  @keyframes zoomPulse {
+    0%   { transform:scale(1); }
+    50%  { transform:scale(1.15); }
+    100% { transform:scale(1); }
+  }
+  body {
+    animation: flashRed 0.15s infinite;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+  }
+  .hacked {
+    font-family:'Impact','Arial Black',sans-serif;
+    font-size:9vw;
+    font-weight:900;
+    text-align:center;
+    line-height:1.1;
+    text-transform:uppercase;
+    animation: flashText 0.1s infinite, shake 0.3s infinite, zoomPulse 0.5s infinite;
+    padding:20px;
+    word-break:break-word;
+  }
+  .strobe-layer {
+    position:fixed;
+    inset:0;
+    background:#ff0000;
+    animation: strobe 0.08s infinite;
+    pointer-events:none;
+    mix-blend-mode:difference;
+  }
+  .scanline {
+    position:fixed;
+    inset:0;
+    background:repeating-linear-gradient(
+      0deg,
+      rgba(255,0,0,0.15) 0px,
+      rgba(255,0,0,0.15) 2px,
+      transparent 2px,
+      transparent 4px
+    );
+    pointer-events:none;
+  }
+</style>
 </head>
 <body>
-    <div class="blood-drip"></div>
-    <div class="matrix" id="matrix"></div>
-    
-    <div class="skull">💀</div>
-    <div class="glitch">HACKED BY RED RANGER</div>
-    <div class="subtitle">because my blood is red</div>
-    
-    <div class="footer">
-        <p>⚠️ SYSTEM COMPROMISED ⚠️</p>
-        <p style="margin-top: 10px; font-size: 0.8rem;">All your base are belong to us</p>
-    </div>
+  <div class="strobe-layer"></div>
+  <div class="scanline"></div>
+  <div class="hacked">Hacked by Red Rangers, my blood is red</div>
 
-    <script>
-        // Matrix rain effect
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        canvas.style.position = 'absolute';
-        canvas.style.top = '0';
-        canvas.style.left = '0';
-        canvas.style.zIndex = '1';
-        document.body.appendChild(canvas);
+  <script>
+    // Sirene audio yang menyakitkan telinga
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      function siren() {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(200, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.5);
+        o.frequency.exponentialRampToValueAtTime(200, ctx.currentTime + 1);
+        g.gain.setValueAtTime(0.15, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 1);
+      }
+      document.body.addEventListener('click', siren);
+      setInterval(() => { if (ctx.state === 'running') siren(); }, 2000);
+    } catch(e) {}
 
-        const chars = '01';
-        const fontSize = 14;
-        const columns = canvas.width / fontSize;
-        const drops = Array(Math.floor(columns)).fill(1);
+    // Judul tab berkedip
+    const msgs = ['Hacked by Red Rangers', 'my blood is red', 'RED RANGERS', '☠️'];
+    let i = 0;
+    setInterval(() => { document.title = msgs[i++ % msgs.length]; }, 200);
 
-        function draw() {
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#ff0000';
-            ctx.font = fontSize + 'px monospace';
-
-            for (let i = 0; i < drops.length; i++) {
-                const text = chars[Math.floor(Math.random() * chars.length)];
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
-                drops[i]++;
-            }
-        }
-
-        setInterval(draw, 35);
-
-        // Glitch effect on title
-        const title = document.querySelector('.glitch');
-        setInterval(() => {
-            title.style.textShadow = `
-                ${Math.random() * 10 - 5}px ${Math.random() * 10 - 5}px ${Math.random() * 20}px #ff0000,
-                ${Math.random() * 10 - 5}px ${Math.random() * 10 - 5}px ${Math.random() * 20}px #8B0000
-            `;
-        }, 100);
-
-        // Blood drip animation
-        const drip = document.querySelector('.blood-drip');
-        setInterval(() => {
-            drip.style.animation = 'none';
-            setTimeout(() => drip.style.animation = 'drip 3s infinite', 10);
-        }, 3000);
-    </script>
+    // Cegah seleksi & klik kanan (rasa "terkunci")
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('selectstart', e => e.preventDefault());
+  </script>
 </body>
 </html>
